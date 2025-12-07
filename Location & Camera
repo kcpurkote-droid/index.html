@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Camera & Location Test</title>
+</head>
+<body>
+  <h1>Share Camera & Location</h1>
+
+  <button onclick="getLocation()">Share Location</button>
+  <p id="location"></p>
+
+  <video id="video" width="300" autoplay></video>
+  <button onclick="openCamera()">Open Camera</button>
+
+  <script>
+    function getLocation() {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById("location").innerText = 
+            `Latitude: ${pos.coords.latitude}, Longitude: ${pos.coords.longitude}`;
+        },
+        (err) => alert("Permission denied or unavailable.")
+      );
+    }
+
+    function openCamera() {
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+          document.getElementById("video").srcObject = stream;
+        })
+        .catch(() => alert("Camera permission denied."));
+    }
+  </script>
+</body>
+</html>
